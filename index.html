@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>novan minta maaf</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+      :root{
+        --bg1: #ffecd2;
+        --bg2: #fcb69f;
+        --card: #ffffff;
+        --accent: #ff6b6b;
+        --text: #2b2b2b;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        background: linear-gradient(135deg,var(--bg1),var(--bg2));
+        color:var(--text);
+        min-height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:32px;
+      }
+      .card{
+        width:100%;
+        max-width:720px;
+        background:var(--card);
+        border-radius:16px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.12);
+        padding:28px;
+        text-align:center;
+        transform:translateY(0);
+      }
+      header h1{margin:0 0 8px;font-size:1.8rem;}
+      header p{margin:0 0 18px;color:#666}
+      .message{
+        font-size:1rem;
+        line-height:1.5;
+        margin-bottom:18px;
+      }
+      .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      .btn{
+        background:var(--accent);
+        border:0;
+        color:white;
+        padding:10px 16px;
+        border-radius:10px;
+        font-weight:600;
+        cursor:pointer;
+        transition:transform .14s ease, box-shadow .14s ease;
+      }
+      .btn:hover{transform:translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.12);}
+      .btn.secondary{
+        background:transparent;
+        color:var(--text);
+        border:1px solid #eee;
+      }
+      .note{font-size:.9rem;color:#888;margin-top:12px}
+      /* toast */
+      .toast{
+        position:fixed;
+        left:50%;
+        bottom:28px;
+        transform:translateX(-50%) translateY(120%);
+        background:rgba(43,43,43,0.94);
+        color:#fff;
+        padding:10px 16px;
+        border-radius:10px;
+        opacity:0;
+        transition:transform .35s cubic-bezier(.2,.9,.25,1),opacity .25s;
+        z-index:999;
+      }
+      .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+      /* small responsive tweaks */
+      @media (max-width:420px){
+        .card{padding:20px;border-radius:12px}
+        header h1{font-size:1.4rem}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main" aria-labelledby="title">
+      <header>
+        <h1 id="title">Halo Azzahra! 💌</h1>
+        <p>Novan ingin menyampaikan maaf lewat halaman kecil ini.</p>
+      </header>
+
+      <p class="message">Ini adalah halaman HTML pertamaku. Novan minta maaf yaa. Novan sayang sama Zahra.</p>
+
+      <div class="actions">
+        <button id="sendBtn" class="btn">Kirim Maaf</button>
+        <button id="copyBtn" class="btn secondary">Salin Pesan</button>
+      </div>
+
+      <p class="note">Tips: Klik "Kirim Maaf" untuk animasi singkat — atau "Salin Pesan" untuk menyalin teks ke clipboard.</p>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">Pesan terkirim — semoga diterima 💖</div>
+
+    <script>
+      // Interaksi sederhana: tombol mengirim & salin
+      const sendBtn = document.getElementById('sendBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const toast = document.getElementById('toast');
+      const messageText = document.querySelector('.message').innerText;
+
+      function showToast(text = 'Selesai') {
+        toast.textContent = text;
+        toast.classList.add('show');
+        setTimeout(()=> toast.classList.remove('show'), 2500);
+      }
+
+      sendBtn.addEventListener('click', () => {
+        // efek visual singkat
+        sendBtn.textContent = 'Terkirim ✓';
+        sendBtn.disabled = true;
+        showToast('Pesan terkirim — semoga diterima 💖');
+        setTimeout(()=> {
+          sendBtn.textContent = 'Kirim Maaf';
+          sendBtn.disabled = false;
+        }, 2200);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(messageText);
+          showToast('Teks disalin ke clipboard');
+        } catch (err) {
+          showToast('Tidak bisa menyalin — coba manual');
+        }
+      });
+    </script>
+  </body>
+</html>
