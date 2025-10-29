@@ -92,11 +92,11 @@
       <p class="message">Ini adalah halaman HTML pertamaku. Novan minta maaf yaa. Novan sayang sama Zahra.</p>
 
       <div class="actions">
-        <button id="sendBtn" class="btn">Kirim Maaf</button>
-        <button id="copyBtn" class="btn secondary">Salin Pesan</button>
+        <button id="sendBtn" class="btn">i love uuu</button>
+        <button id="copyBtn" class="btn secondary">tidak</button>
       </div>
 
-      <p class="note">Tips: Klik "Kirim Maaf" untuk animasi singkat — atau "Salin Pesan" untuk menyalin teks ke clipboard.</p>
+      <p class="note">Tips: Klik "i love uu" untuk animasi singkat — atau "tidak" untuk menyalin teks ke clipboard.</p>
     </main>
 
     <div id="toast" class="toast" role="status" aria-live="polite">Pesan terkirim — semoga diterima 💖</div>
@@ -116,11 +116,11 @@
 
       sendBtn.addEventListener('click', () => {
         // efek visual singkat
-        sendBtn.textContent = 'Terkirim ✓';
+        sendBtn.textContent = 'tu langsung dibalas ✓';
         sendBtn.disabled = true;
-        showToast('Pesan terkirim — semoga diterima 💖');
+        showToast('i love uuu more 💖');
         setTimeout(()=> {
-          sendBtn.textContent = 'Kirim Maaf';
+          sendBtn.textContent = 'i love uuu';
           sendBtn.disabled = false;
         }, 2200);
       });
@@ -128,7 +128,7 @@
       copyBtn.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(messageText);
-          showToast('Teks disalin ke clipboard');
+          showToast('oke gitu yaaa 😒');
         } catch (err) {
           showToast('Tidak bisa menyalin — coba manual');
         }
